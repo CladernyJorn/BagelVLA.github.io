@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-    content="Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations">
-  <meta name="keywords" content="Video generation, Imitation Learning, Robotic Manipulation">
+    content="BagelVLA: Enhancing Long-Horizon Manipulation via Interleaved Vision-Language-Action Generation">
+  <meta name="keywords" content="Vision-Language-Action, Robotic Manipulation, Interleaved Planning, Foundation Models">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
-    Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations
+    BagelVLA: Enhancing Long-Horizon Manipulation via Interleaved Vision-Language-Action Generation
   </title>
 
   <!-- Thumbnail for social media sharing -->
@@ -19,7 +19,6 @@
   <script>
     window.dataLayer = window.dataLayer || [];
   </script>
-
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -39,7 +38,6 @@
   <link rel="stylesheet" href="./static/fontawesome/css/brands.css">
   <link rel="stylesheet" href="./static/fontawesome/css/light.css">
 
-
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
@@ -48,76 +46,180 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+  <!-- KaTeX for math equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    /* Fixed Left Sidebar Navigation */
+    .sidebar-nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      height: 100vh;
+      background-color: #fafafa;
+      border-right: 1px solid #e0e0e0;
+      padding: 20px 15px;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+
+    .sidebar-nav .nav-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #6510ad;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #6510ad;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-nav ul li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav ul li a {
+      display: block;
+      padding: 8px 12px;
+      color: #333;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-nav ul li a:hover {
+      background-color: #e8d5f0;
+      color: #6510ad;
+    }
+
+    .sidebar-nav ul li a.active {
+      background-color: #6510ad;
+      color: white;
+    }
+
+    .sidebar-nav ul li.sub-item a {
+      padding-left: 24px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    /* Main content offset */
+    .main-content {
+      margin-left: 220px;
+    }
+
+    /* Responsive: hide sidebar on small screens */
+    @media screen and (max-width: 1024px) {
+      .sidebar-nav {
+        display: none;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
 </head>
-<!-- <body onload="updateInTheWild();updateBimanual();"> -->
+
+<body>
+
+<!-- Fixed Left Sidebar Navigation -->
+<nav class="sidebar-nav">
+  <div class="nav-title">📑 Contents</div>
+  <ul>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#model-architecture">Model Architecture</a></li>
+    <li><a href="#experiment">Experiment</a></li>
+    <li class="sub-item"><a href="#simulation-results">Simulation Results</a></li>
+    <li class="sub-item"><a href="#real-world-tasks">Real-World Tasks</a></li>
+    <li class="sub-item"><a href="#long-horizon-tasks">Long-Horizon Tasks</a></li>
+    <li><a href="#visualization">Visualization</a></li>
+    <li><a href="#video-demo">Video Demo</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- Main Content Wrapper -->
+<div class="main-content">
 
 <section class="hero">
   <div class="hero-body" style="padding-top: 1.5%;">
     <div class="container is-fullhd">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <img src="media/images/title-3.png" alt="ReKep" style="display: block; margin: 0 auto; width: 70%">
+          <h1 class="title is-1 publication-title" style="font-size: 2.5rem;">
+            <span style="color:#6510ad;">BagelVLA</span>: Enhancing Long-Horizon Manipulation via<br>Interleaved Vision-Language-Action Generation
+          </h1>
           <br>
-          <!-- <h1 class="title is-1 publication-title" style="color:#775295;">in Imitation Learning for Robotic Manipulation</h1> -->
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a target="_blank">Yucheng Hu</a><sup>1,3,4*</sup>,
+              <a target="_blank">Yucheng Hu</a><sup>1*†</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank" href="https://robert-gyj.github.io/">Yanjiang Guo</a><sup>1,4*</sup>,
+              <a target="_blank">Jianke Zhang</a><sup>1*†</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Pengchao Wang</a><sup>5</sup>,
+              <a target="_blank">Yuanfei Luo</a><sup>2</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Xiaoyu Chen</a><sup>1,4</sup>,
+              <a target="_blank" href="https://robert-gyj.github.io/">Yanjiang Guo</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Yen-Jen Wang</a><sup>2</sup>,
+              <a target="_blank">Xiaoyu Chen</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Jianke Zhang</a><sup>1,4</sup>
+              <a target="_blank">Xinshu Sun</a><sup>1</sup>,
             </span>
           </div>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a target="_blank">Koushil Sreenath</a><sup>2†</sup>,
+              <a target="_blank">Kun Feng</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Chaochao Lu</a><sup>3†</sup>,
+              <a target="_blank">Qingzhou Lu</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Jianyu Chen</a><sup>1,4,5†</sup>
+              <a target="_blank">Sheng Chen</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a target="_blank">Yangang Zhang</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a target="_blank">Wei Li</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a target="_blank">Jianyu Chen</a><sup>1</sup>
             </span>
           </div>
 
           <div class="is-size-5 affiliation">
             <sup>1</sup>Tsinghua University,
-            <sup>2</sup>UC Berkeley,
-            <sup>3</sup>Shanghai Artificial Intelligence Laboratory,
-          </div>
-          <div class="is-size-5 affiliation">
-            <sup>4</sup>Shanghai Qi Zhi Institute,
-            <sup>5</sup>Robot Era
+            <sup>2</sup>ByteDance Seed
           </div>
 
           <br>
           <div class="affiliation-note">
-            <sup>*</sup> indicates equal contributions,
-            <sup>†</sup> indicates corresponding authors
+            <sup>*</sup> Equal contribution,
+            <sup>†</sup> Joint project lead
           </div>
           <br>
-          <div class="is-size-3 affiliation">
-            ICML 2025 Spotlight
-          </div>
-          <br>
+
           <div style="height: 2em;"></div>
 
           <div class="button-container">
-            <a href="./paper.pdf" target="_blank" class="button" style="background-color: #f2f2f2;border: transparent;"><i class="fa-light fa-file"></i>&emsp14;PDF</a>
-            <a href="https://arxiv.org/abs/2410.18647" target="_blank" class="button" style="background-color: #f2f2f2;border: transparent;"><i class="ai ai-arxiv"></i>&emsp14;arXiv</a>
-            <!-- <a href="https://youtu.be/2S8YhBdLdww" target="_blank" class="button"><i class="fa-light fa-film"></i>&emsp14;Code</a> -->
-            <!-- <a href="https://x.com/wenlong_huang/status/1829135436717142319" target="_blank" class="button"><i class="fa-brands fa-x-twitter"></i>&emsp14;tl;dr</a> -->
+            <!-- <a href="./paper.pdf" target="_blank" class="button" style="background-color: #f2f2f2;border: transparent;"><i class="fa-light fa-file"></i>&emsp14;PDF</a> -->
+            <a href="https://arxiv.org/abs/" target="_blank" class="button" style="background-color: #f2f2f2;border: transparent;"><i class="ai ai-arxiv"></i>&emsp14;arXiv</a>
+            <a href="https://github.com/" target="_blank" class="button" style="background-color: #f2f2f2;border: transparent;min-width: 200px;"><i class="fa-brands fa-github"></i>&emsp14;Code is coming soon</a>
           </div>
         </div>
       </div>
@@ -129,340 +231,368 @@
   <div class="container is-max-widescreen">
     <div class="hero-body">
       <div class="container">
-        <div class="columns is-vcentered  is-centered">
-          <video id="teaser" autoplay muted loop controls height="100%" width="100%">
-            <source src="media/videos/v1.0.0.mp4"
-                    type="video/mp4">
-          </video>
-          </br>
+        <div class="columns is-vcentered is-centered">
+          <img src="media/fig/1.png" alt="BagelVLA Overview" style="width: 95%;">
         </div>
         <br>
         <h2 class="subtitle has-text-centered">
-        We present Video Prediction Policy <strong>(VPP)</strong>, the first generalist policy for <strong>multi-task dexterous hand manipulation</strong> !
+          <strong>BagelVLA</strong> is a unified model that integrates linguistic planning, visual forecasting, and action generation within a single framework for long-horizon manipulation tasks.
         </h2>
       </div>
     </div>
   </div>
+</section>
 
 <br>
-<div class="container is-max-widescreen">
-<div class="columns is-centered has-text-centered">
-  <div class="column is-four-fifths">
-    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Abstract</h2>
-    <div class="content has-text-justified">
-      <p>
-        Recently, video diffusion models (<strong>VDMs</strong>) have demonstrated the capability to accurately predict future image sequences, exhibiting a good
-        understanding of physical dynamics. Motivated by the strong visual prediction capabilities of VDMs, we hypothesize that they inherently possess visual representations that reflect the evolution of the       
-        physical world, 
-        which we term predictive visual representations. Building on this hypothesis, we propose the Video Prediction Policy (<strong>VPP</strong>), <strong> a generalist robotic policy conditioned on the predictive visual 
-        representations from Video diffusion models.</strong> To further enhance these representations, we incorporate diverse human or robotic manipulation datasets, employing unified video-generation training objectives. VPP 
-        consistently outperforms existing methods across two simulated and two real-world benchmarks. Notably, it achieves a 41.5% relative improvement in the Calvin ABC-D benchmark compared to the previous 
-        state-of-the-art and delivers a 31.6% increase in success rates for complex real-world dexterous manipulation tasks.
-      </p>
-    </div>
-  </div>
-</div>
-
-<br>
-<br>
-<div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Model architecture</h2>
-  <p class="content has-text-justified" style="margin-bottom: 0.6em">We describe the two-stage learning process of the Video Prediction Policy. Initially, we train the Text-guided Video Prediction (TVP) model across diverse manipulation datasets to harness physical knowledge from internet data; subsequently, we design networks to aggregate predictive visual representations inside the TVP model and output final robot actions. <br><br><br></b>
-  </p>
-
-  <!-- <img src="media/figures/method.jpg" class="method-image" /> -->
-  <div class="columns is-vcentered  is-centered">
-    <!-- <video id="teaser" autoplay muted loop  height="90%" width="90%">
-      <source src="media/videos/model.mp4"
-              type="video/mp4">
-    </video> -->
-    <img src="media/images/method.png" class="method-image" />
-  </div>
-</div>
-
-<br>
-<br>
-<br>
-<br>
-
-<div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Experiment</h2>
-  <p class="content has-text-justified" style="margin-bottom: 0.6em">We conduct extensive experiments on both simulated and real-world robotic tasks to evaluate the performance of the video prediction policy (<strong>VPP</strong>). The simulated environments include the CALVIN benchmark and MetaWorld benchmark, while the real-world tasks encompass Panda arm manipulation and XHand dexterous hand manipulation. <br><br><br></b>
-  </p>
-   
-  <div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="color:#6510ad;">Real-world Setup</h2>
-  <img src="media/images/Real.png" class="method-image" />
-  </div>
-  <br>
-  <br>
-  <br>
-  <div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="color:#6510ad;">Quantitative Results</h2>
-  <img src="media/images/Metric.png" class="method-image" />
-  </div>
-</div>
-
-<br>
-
-<div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Tool-use Task Rollouts Visualization</h2>
-  <p class="content" style="text-align: left">
-    On the dexterous hand platform, we collected <strong>4k</strong> trajectories over <strong>100+</strong> tasks of <strong>13</strong> categories, including placing, cup-upright, relocating, stacking, passing, pressing, unplugging, opening, and complex tool using. Here we first show the chanllenging tool-use tasks. <strong>All tasks below are run with single generalist policy with different instructions.</strong>
-  </p>
-
-  <div class="container block is-centered">
-    <div class="columns is-centered">
-      <div class="column is-2" style="width: 26%;">
-          <div class="select" style="display: block;">
-              <select id="env-selection" style="width: 100%;" onchange="SelectTestVideo()">
-                  <option value="env_2">Transfer liquid using a pipette</option>
-                  <option value="env_1">Use the hammer to hit the red nail</option>
-                  <option value="env_3">Grasp and use the electrical drill</option>
-                  <option value="env_4">Use the spoon to pour soup into the blue bowl</option>
-              </select>
-          </div>
-      </div>
-      <div class="column is-2">
-        <button class="button is-info is-outlined" id="shuffle-video" style="width: 100%; color: #6510ad; border-color: #6510ad;">
-            <span class="icon">
-                <ion-icon name="shuffle-outline" role="img" class="md hydrated"></ion-icon>
-            </span>
-            <span>Shuffle</span>
-        </button>
-    </div>
-    </div>
-  </div>
-
-  <div class="columns is-centered">
-    <div class="column has-text-centered">
-      <p style="text-align:center;">
-        <video id="test-video" width="80%" height="100%" controls autoplay loop muted>
-          <source src="media/videos/tools-tasks/env_2.mp4" type="video/mp4">
-        </video>
-      </p>
-    </div>
-  </div>
-</div>
-
-<br>
-<br>
-<br>
-<section class="section" style="padding: 0;">
-  <div class="container is-max-widescreen">
-
-    <div class="rows">
-
-      <div class="container has-text-centered">
-        <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">More Tasks</h2>
-        <p class="content" style="margin-bottom: 1.5em; text-align: left;">
-          We deployed the robot in various tasks including placing, cup-upright, relocating, stacking, passing, pressing, unplugging, opening. We rollout policy with unseen objects and scenes.
+<div id="abstract" class="container is-max-widescreen">
+  <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Abstract</h2>
+      <div class="content has-text-justified">
+        <p>
+          Equipping embodied agents with the ability to reason about tasks, foresee physical outcomes, and generate precise actions is essential for general-purpose manipulation. While recent Vision-Language-Action (VLA) models have leveraged pre-trained foundation models, they typically focus on either linguistic planning or visual forecasting in isolation. These methods rarely integrate both capabilities simultaneously to guide action generation, leading to suboptimal performance in complex, long-horizon manipulation tasks.
+          To bridge this gap, we propose <strong>BagelVLA</strong>, a unified model that integrates linguistic planning, visual forecasting, and action generation within a single framework. Initialized from a pretrained unified understanding and generative model, BagelVLA is trained to interleave textual reasoning and visual prediction directly into the action execution loop. To efficiently couple these modalities, we introduce Residual Flow Guidance (RFG), which initializes from current observation and leverages single-step denoising to extract predictive visual features, guiding action generation with minimal latency. Extensive experiments demonstrate that BagelVLA outperforms existing baselines by a significant margin on multiple simulated and real-world benchmarks, particularly in tasks requiring multi-stage reasoning.
         </p>
       </div>
+    </div>
+  </div>
+</div>
 
-      <!-- <p class="content has-text-centered">
-        <span style="letter-spacing: 0.07em;">V<span style="font-variant: small-caps; font-size: 1.2em;">i</span>L<span style="font-variant: small-caps; font-size: 1.2em;">a</span></span> effectively utilizes visual feedback in an intuitive and natural way, enabling robust closed-loop planning in dynamic environments.
-      </p> -->
-      
-      <div class="video-container">
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/3.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/4.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/5.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/6.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/7.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/8.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/9.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/11.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/12.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/13.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/14.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/15.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/16.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/18.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/19.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/20.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/21.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/22.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/23.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/25.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/26.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/27.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/28.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/29.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/30.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/31.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column has-text-centered">
-          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
-            <source src="media/videos/more-tasks/32.mp4" type="video/mp4">
-          </video>
+<br>
+<br>
+
+<!-- <div class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Key Contributions</h2>
+    <div class="content has-text-justified" style="max-width: 900px; margin: 0 auto;">
+      <ul>
+        <li><strong>Unified Framework:</strong> BagelVLA integrates linguistic planning, visual forecasting, and action generation into a single architecture. By explicitly modeling the transition from language to visual dynamics, our approach enhances reasoning and control in long-horizon tasks.</li>
+        <li><strong>Residual Flow Guidance (RFG):</strong> We introduce RFG, which uses the current observation as a structural prior and applies single-step denoising to capture future visual dynamics with minimal latency.</li>
+        <li><strong>State-of-the-art Performance:</strong> BagelVLA substantially outperforms existing baselines in simulation benchmarks and demonstrates strong generalization to diverse instructions and environments in real-world experiments.</li>
+      </ul>
+    </div>
+  </div>
+</div> -->
+
+<br>
+<br>
+
+<div id="model-architecture" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Model Architecture</h2>
+        <div class="columns is-vcentered is-centered">
+      <img src="media/fig/model.png" class="method-image" style="width: 80%;" />
+    </div>
+    <p class="content has-text-justified" style="margin-bottom: 0.6em; max-width: 900px; margin-left: auto; margin-right: auto;">
+      BagelVLA utilizes a Mixture-of-Transformers (MoT) architecture, comprising three independent transformers specialized for linguistic, visual, and action modalities. To tackle long-horizon tasks and semantic generalization, we formulate language-conditioned action learning as a long-sequence interleaved planning problem. These modalities are structured into a unified sequence, enabling the model to generate predictions across all three modalities based on the interleaved context.
+    </p>
+  </div>
+</div>
+<br>
+<div class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <!-- <h2 class="title is-4" style="margin-bottom: 0.5em; color:#000000">Residual Flow Guidance (RFG)</h2> -->
+        <div class="columns is-vcentered is-centered">
+      <img src="media/fig/dualdenoise.png" class="method-image" style="width: 70%;" />
+    </div>
+    <br>
+    <div class="content has-text-justified" style="max-width: 900px; margin: 0 auto;">
+      <p>
+        To address the high latency in combining visual generation with control, we introduce <strong>Residual Flow Guidance (RFG)</strong>. Instead of generating future frames from scratch, RFG conditions on the current observation as a strong structural prior and performs single-step denoising to predict the residual change toward the next keyframe.
+        RFG provides a lightweight predictive visual representation that captures task-relevant dynamics with minimal overhead. This substantially reduces the computational cost of foresight while preserving its utility for action generation.
+      </p>
+    </div>
+    <br>
+    <br>
+      <div class="columns is-vcentered is-centered">
+      <img src="media/fig/vpp1_vpp2.jpg" class="method-image" style="width: 75%;" />
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+
+<!-- <div class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Interleaved Planning</h2>
+    <div class="content has-text-justified" style="max-width: 900px; margin: 0 auto;">
+      <p>
+        Unlike conventional VLA models that use a direct mapping policy, BagelVLA models the problem as <strong>Interleaved Planning</strong>. Given the global instruction $L$ and current observation $v_t$, BagelVLA models the joint distribution of:
+      </p>
+      <ol>
+        <li><strong>Linguistic Planning:</strong> The model first identifies the immediate textual objective $l_t$ from the global instruction.</li>
+        <li><strong>Visual Forecasting:</strong> Conditioned on this subtask, the model acts as a world model to predict the physical outcome $v_{t+k}$.</li>
+        <li><strong>Action Generation:</strong> Finally, the action $a_t$ is generated, grounded in both the textual plan and the visual forecast.</li>
+      </ol>
+    </div>
+  </div>
+</div> -->
+
+<br>
+
+<div id="experiment" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Experiment</h2>
+    <p class="content has-text-justified" style="margin-bottom: 0.6em; max-width: 900px; margin-left: auto; margin-right: auto;">
+      We conduct extensive experiments on both simulated and real-world robotic tasks to evaluate the performance of BagelVLA. The simulated environments include the Calvin benchmark and Robotwin benchmark, while the real-world tasks encompass dual-arm manipulation tasks on the AgileX robot platform.
+    </p>
+  </div>
+</div>
+
+<br>
+
+<div id="simulation-results" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-4" style="color:#6510ad;">Simulation Results</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <table class="table is-bordered is-striped is-hoverable" style="margin: 0 auto;">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Calvin ABC-D</th>
+              <th>Robotwin Clean</th>
+              <th>Robotwin Randomized</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>π₀</td>
+              <td>3.648</td>
+              <td>46.42</td>
+              <td>16.34</td>
+            </tr>
+            <tr>
+              <td>RDT</td>
+              <td>-</td>
+              <td>34.50</td>
+              <td>13.72</td>
+            </tr>
+            <tr>
+              <td>UP-VLA</td>
+              <td>4.078</td>
+              <td>52.92</td>
+              <td>15.16</td>
+            </tr>
+            <tr>
+              <td>VPP</td>
+              <td>4.329</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr style="background-color: #e8d5f0; font-weight: bold;">
+              <td>BagelVLA (Ours)</td>
+              <td><strong>4.405</strong></td>
+              <td><strong>75.26</strong></td>
+              <td><strong>20.87</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+
+<div id="real-world-tasks" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-4" style="color:#6510ad;">Real-World Basic Tasks</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <table class="table is-bordered is-striped is-hoverable" style="margin: 0 auto; font-size: 0.9em;">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Pick&Place (Seen)</th>
+              <th>Pick&Place (Unseen)</th>
+              <th>Water Flower</th>
+              <th>Stack Cubes</th>
+              <th>Stack Bowls</th>
+              <th>Sweep Rubbish</th>
+              <th>Average</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>π₀</td>
+              <td>95</td>
+              <td>55</td>
+              <td>50</td>
+              <td>65</td>
+              <td>70</td>
+              <td>55</td>
+              <td>65.0</td>
+            </tr>
+            <tr>
+              <td>VPP</td>
+              <td>85</td>
+              <td>45</td>
+              <td>60</td>
+              <td>50</td>
+              <td>55</td>
+              <td>45</td>
+              <td>59.5</td>
+            </tr>
+            <tr style="background-color: #e8d5f0; font-weight: bold;">
+              <td>BagelVLA (Ours)</td>
+              <td><strong>95</strong></td>
+              <td><strong>85</strong></td>
+              <td>60</td>
+              <td><strong>80</strong></td>
+              <td><strong>90</strong></td>
+              <td><strong>80</strong></td>
+              <td><strong>75.5</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+
+<div id="long-horizon-tasks" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-4" style="color:#6510ad;">Long-Horizon Planning Tasks</h2>
+    <p class="content has-text-justified" style="margin-bottom: 1em; max-width: 900px; margin-left: auto; margin-right: auto;">
+      We designed two categories of long-horizon tasks: <strong>Stack Cubes in Requested Order</strong> and <strong>Calculate and Place Symbol Blocks</strong>. These tasks require both visual-language interleaved planning ability and instruction-following capability at the action level.
+    </p>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <table class="table is-bordered is-striped is-hoverable" style="margin: 0 auto;">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th colspan="3">Stack Cubes (Easy/Middle/Hard)</th>
+              <th>Success Rate</th>
+              <th colspan="3">Calculate & Place (Easy/Middle/Hard)</th>
+              <th>Success Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>π₀</td>
+              <td>75</td>
+              <td>35</td>
+              <td>10</td>
+              <td>40.0</td>
+              <td>70</td>
+              <td>25</td>
+              <td>0</td>
+              <td>31.7</td>
+            </tr>
+            <tr>
+              <td>VPP</td>
+              <td>60</td>
+              <td>15</td>
+              <td>0</td>
+              <td>25.0</td>
+              <td>60</td>
+              <td>10</td>
+              <td>0</td>
+              <td>23.3</td>
+            </tr>
+            <tr style="background-color: #e8d5f0; font-weight: bold;">
+              <td>BagelVLA (Ours)</td>
+              <td><strong>95</strong></td>
+              <td><strong>65</strong></td>
+              <td><strong>60</strong></td>
+              <td><strong>73.3</strong></td>
+              <td><strong>80</strong></td>
+              <td><strong>65</strong></td>
+              <td><strong>45</strong></td>
+              <td><strong>63.3</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+
+<div id="visualization" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-4" style="margin-bottom: 0.5em; color:#000000">Visualization of Interleaved Planning</h2>
+    <p class="content has-text-justified" style="margin-bottom: 1em; max-width: 900px; margin-left: auto; margin-right: auto;">
+      Given a global instruction and the current observation, BagelVLA leverages the context to identify the immediate subtask, predicts a goal image for that subtask, and subsequently generates actions.
+    </p>
+    <div class="columns is-vcentered is-centered">
+      <img src="media/fig/visualize1.png" class="method-image" style="width: 80%;" />
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+<br>
+
+<div id="conclusion" class="container is-max-widescreen">
+  <div class="rows is-centered has-text-centered">
+    <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Conclusion</h2>
+    <div class="content has-text-justified" style="max-width: 900px; margin: 0 auto;">
+      <p>
+        We presented BagelVLA, a unified Vision-Language-Action framework for long-horizon manipulation by interleaving linguistic planning, visual forecasting, and action generation within a single transformer system. Building on Bagel's unified multimodal backbone, we introduce an action expert and adopt a two-stage training recipe to progressively transfer multimodal reasoning and visual dynamics into embodied planning, then couple these representations with control.
+      </p>
+      <p>
+        To address the latency of visual foresight, we further propose Residual Flow Guidance (RFG), which captures task-relevant future dynamics with substantially reduced computational costs. Overall, our results suggest that explicitly coupling linguistic planning with predictive visual representations can improve robustness and instruction-following in long-horizon manipulation.
+      </p>
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+
+<!-- <section class="section" id="BibTeX">
+  <div class="container is-max-widescreen content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{bagelvla2025,
+  title={BagelVLA: Enhancing Long-Horizon Manipulation via Interleaved Vision-Language-Action Generation},
+  author={Hu, Yucheng and Zhang, Jianke and Luo, Yuanfei and Guo, Yanjiang and Chen, Xiaoyu and Sun, Xinshu and Feng, Kun and Lu, Qingzhou and Chen, Sheng and Zhang, Yangang and Li, Wei and Chen, Jianyu},
+  journal={arXiv preprint},
+  year={2025}
+}</code></pre>
+  </div>
+</section> -->
+
+<!-- <footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Website template borrowed from <a href="https://nerfies.github.io/">Nerfies</a>.
+      </p>
+    </div>
+  </div>
+</footer> -->
+<section id="video-demo" class="hero">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 1em; color:#000000">Video Demonstration</h2>
+      <div class="columns is-centered">
+        <div class="column is-three-quarters">
+          <div class="video-container" style="position: relative; width: 100%; padding-bottom: 56.25%;">
+            <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" controls>
+              <source src="media/videos/2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </div>
-
-      <style>
-        .video-container {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          grid-template-rows: repeat(7, auto); 
-          gap: 16px; 
-        }
-
-        .column {
-          width: 100%; 
-        }
-
-        video {
-          width: 100%;
-          height: auto; 
-        }
-      </style>
-
     </div>
   </div>
 </section>
 
-
 <br>
-<br>
-<br>
-<div class="rows is-centered has-text-centered">
-  <h2 class="title is-3" style="color:#000000;">Hardware Setup</h2>
-  <img src="media/images/hardware-setups.png" class="method-image" height="70%" width="70%" />
-</div>
 
-
-<script>
-  document.getElementById('shuffle-video').addEventListener('click', function() {
-    var envSelect = document.getElementById('env-selection');
-    randomizeSelect(envSelect);
-    console.log("Shuffle", envSelect.value)
-    SelectTestVideo();
-  });
-
-  function randomizeSelect(selectElement) {
-    var options = selectElement.options;
-    random_move = Math.random();
-    var randomIndex = Math.floor(Math.random() * options.length);
-    selectElement.selectedIndex = randomIndex;
-  }
-
-  function SelectTestVideo() {
-    var env_id = document.getElementById("env-selection").value;
-
-    console.log("SelectTestVideo", env_id)
-    var video = document.getElementById("test-video");
-    video.src = "media/videos/tools-tasks/" + env_id + ".mp4";
-    video.play();
-  }
-</script>
+</div><!-- End of main-content -->
 
 <style>
   .button.is-info.is-outlined:focus,
@@ -478,11 +608,37 @@
     color: #fff;
   }
 
-  .button.is-info.is-outlined:hover .icon ion-icon,
-  .button.is-info.is-outlined:hover span {
-    color: #fff;
+  .table th, .table td {
+    text-align: center;
+    vertical-align: middle;
   }
 </style>
+
+<script>
+  // Highlight active section in sidebar on scroll
+  document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('[id]');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+    
+    function highlightNav() {
+      let scrollPos = window.scrollY + 100;
+      
+      sections.forEach(section => {
+        if (section.offsetTop <= scrollPos && (section.offsetTop + section.offsetHeight) > scrollPos) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + section.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+  });
+</script>
 
 </body>
 </html>

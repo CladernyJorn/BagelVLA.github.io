@@ -1,3 +1,4 @@
 # Ignore any videos directories anywhere in the repo
-**/videos/**
+# **/videos/**
+**/images/**
 submit.sh
