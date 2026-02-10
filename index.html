@@ -555,9 +555,9 @@
                   <option value="env_1">Assembling building blocks to complete the equation 24+8=?</option>
                   <option value="env_2">Assembling building blocks to complete the equation 29+5=?</option>
                   <option value="env_3">Assembling building blocks to complete the equation 37+9=?</option>
-                  <option value="env_4">Place the blocks in order: the first layer is pink green and blue blocks_the second layer is yellow block</option>
-                  <option value="env_5">Place the blocks in order: the first layer is yellow and orange blocks_the second layer is blue block</option>
-                  <option value="env_6">Place the blocks in order: the first layer is yellow and pink blocks_the second layer is blue and purpl blocks_the top layer is green block</option>
+                  <option value="env_4">Place the blocks in order: the first layer is pink green and blue blocks_the second layer is yellow block.</option>
+                  <option value="env_5">Place the blocks in order: the first layer is yellow and orange blocks, the second layer is blue block.</option>
+                  <option value="env_6">Place the blocks in order: the first layer is yellow and pink blocks, the second layer is blue and purpl blocks, the top layer is green block.</option>
               </select>
           </div>
       </div>
@@ -580,6 +580,9 @@
            controls autoplay loop muted>
           <source src="media/videos/complex-tasks/env_1.mp4" type="video/mp4">
         </video>
+      </p>
+      <p id="current-instruction" class="content" style="margin-top: 1em; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; padding: 0 20px;">
+        Assembling building blocks to complete the equation 24+8=?
       </p>
     </div>
   </div>
@@ -791,12 +794,21 @@
 </div><!-- End of main-content -->
 
 <script>
-  document.getElementById('shuffle-video').addEventListener('click', function() {
-    var envSelect = document.getElementById('env-selection');
-    randomizeSelect(envSelect);
-    console.log("Shuffle", envSelect.value)
+  // document.getElementById('shuffle-video').addEventListener('click', function() {
+  //   var envSelect = document.getElementById('env-selection');
+  //   randomizeSelect(envSelect);
+  //   console.log("Shuffle", envSelect.value)
+  //   SelectTestVideo();
+  // });
+  document.getElementById("shuffle-video").addEventListener("click", function() {
+    let select = document.getElementById("env-selection");
+    let options = select.options;
+    let randomIndex = Math.floor(Math.random() * options.length);
+    select.selectedIndex = randomIndex;
+    
+    // Trigger the video change and instruction update
     SelectTestVideo();
-  });
+});
 
   function randomizeSelect(selectElement) {
     var options = selectElement.options;
@@ -805,13 +817,30 @@
     selectElement.selectedIndex = randomIndex;
   }
 
-  function SelectTestVideo() {
-    var env_id = document.getElementById("env-selection").value;
+  // function SelectTestVideo() {
+  //   var env_id = document.getElementById("env-selection").value;
 
-    console.log("SelectTestVideo", env_id)
-    var video = document.getElementById("test-video");
-    video.src = "media/videos/complex-tasks/" + env_id + ".mp4";
+  //   console.log("SelectTestVideo", env_id)
+  //   var video = document.getElementById("test-video");
+  //   video.src = "media/videos/complex-tasks/" + env_id + ".mp4";
+  //   video.play();
+  // }
+  function SelectTestVideo() {
+    // Get the selected option
+    let selected = document.getElementById("env-selection");
+    let videoId = selected.value;
+
+    // Get the instruction text
+    let instructionText = selected.options[selected.selectedIndex].text;
+
+    // Set the video source
+    let video = document.getElementById("test-video");
+    video.src = "media/videos/complex-tasks/" + videoId + ".mp4";
+    video.load();
     video.play();
+
+    // Update the instruction text display
+    document.getElementById("current-instruction").textContent = instructionText;
   }
 </script>
 
