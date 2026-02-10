@@ -169,7 +169,7 @@
               <a target="_blank">Jianke Zhang</a><sup>1*†</sup>,
             </span>
             <span class="author-block">
-              <a target="_blank">Yuanfei Luo</a><sup>2</sup>,
+              <a target="_blank">Yuanfei Luo</a><sup>2*</sup>,
             </span>
             <span class="author-block">
               <a target="_blank" href="https://robert-gyj.github.io/">Yanjiang Guo</a><sup>1</sup>,
@@ -533,24 +533,206 @@
 <br>
 <br>
 <br>
-<section id="video-demo" class="hero">
-  <div class="hero-body">
-    <div class="container is-max-widescreen">
-      <h2 class="title is-3 has-text-centered" style="margin-bottom: 1em; color:#000000">Video Demonstration</h2>
-      <div class="columns is-centered">
-        <div class="column is-three-quarters">
-          <div class="video-container" style="position: relative; width: 100%; padding-bottom: 56.25%;">
-            <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" controls>
-              <source src="media/videos/2.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
+<div class="rows is-centered has-text-centered">
+  <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Complex Long-Horizon Tasks</h2>
+
+  <div class="container block is-centered">
+    <div class="columns is-centered">
+      <div class="column is-2" style="width: 26%;">
+          <div class="select" style="display: block;">
+              <select id="env-selection" style="width: 100%;" onchange="SelectTestVideo()">
+                  <option value="env_1">Assembling building blocks to complete the equation 24+8=?</option>
+                  <option value="env_2">Assembling building blocks to complete the equation 29+5=?</option>
+                  <option value="env_3">Assembling building blocks to complete the equation 37+9=?</option>
+                  <option value="env_4">Place the blocks in order: the first layer is pink green and blue blocks_the second layer is yellow block</option>
+                  <option value="env_5">Place the blocks in order: the first layer is yellow and orange blocks_the second layer is blue block</option>
+                  <option value="env_6">Place the blocks in order: the first layer is yellow and pink blocks_the second layer is blue and purpl blocks_the top layer is green block</option>
+              </select>
           </div>
-        </div>
       </div>
+      <div class="column is-2">
+        <button class="button is-info is-outlined" id="shuffle-video" style="width: 100%; color: #6510ad; border-color: #6510ad;">
+            <span class="icon">
+                <ion-icon name="shuffle-outline" role="img" class="md hydrated"></ion-icon>
+            </span>
+            <span>Shuffle</span>
+        </button>
+    </div>
+    </div>
+  </div>
+
+  <div class="columns is-centered">
+    <div class="column has-text-centered">
+      <p style="text-align:center;">
+        <video id="test-video"
+           style="width: 80%; max-width: 720px; height: auto;"
+           controls autoplay loop muted>
+          <source src="media/videos/complex-tasks/env_1.mp4" type="video/mp4">
+        </video>
+      </p>
+    </div>
+  </div>
+</div>
+
+<br>
+<br>
+<br>
+<section class="section" style="padding: 0;">
+  <div class="container is-max-widescreen">
+
+    <div class="rows">
+
+      <div class="container has-text-centered">
+        <h2 class="title is-3" style="margin-bottom: 0.5em; color:#000000">Basic Tasks</h2>
+        <p class="content" style="margin-bottom: 1.5em; text-align: left;">
+          We deployed the robot in various tasks including pick-and-place, sweeping, stacking, pressing, closing, pouring, and so on. We rollout policy with unseen objects and scenes.
+        </p>
+      </div>
+
+      <!-- <p class="content has-text-centered">
+        <span style="letter-spacing: 0.07em;">V<span style="font-variant: small-caps; font-size: 1.2em;">i</span>L<span style="font-variant: small-caps; font-size: 1.2em;">a</span></span> effectively utilizes visual feedback in an intuitive and natural way, enabling robust closed-loop planning in dynamic environments.
+      </p> -->
+      
+      <div class="video-container">
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/1.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">Pick up the broom, sweep the garbage into the dustpan</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/3.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">Place the phone into the box</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/4.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">Pour the fries on the right into the pink plate on the left</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/5.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the mango into the brown plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/6.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the peach into the pink plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/7.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the pear into the blue plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/8.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">stack all blocks</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/9.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">stack all the bowls</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/10.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the cup on the blue plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/11.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the hat on the brown plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/12.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the magic cube into the green plate</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/13.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">stack the orange on the pink block</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/14.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">put the red block into drawer and close it</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/15.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">Press the buttons on the desktop to activate them</p>
+        </div>
+        <div class="column has-text-centered">
+          <video id="dist2" controls muted autoplay loop controlsList="nodownload" width="100%">
+            <source src="media/videos/basic-tasks/2.mp4" type="video/mp4">
+          </video>
+          <p class="video-caption">Pick up the kettle, then water the flowers</p>
+        </div>
+        
+      </div>
+
+      <style>
+        .video-container {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px; 
+        }
+
+        @media screen and (min-width: 1400px) {
+          .video-container {
+            grid-template-columns: repeat(5, 1fr);
+          }
+        }
+
+        @media screen and (max-width: 1024px) {
+          .video-container {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        @media screen and (max-width: 768px) {
+          .video-container {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media screen and (max-width: 480px) {
+          .video-container {
+            grid-template-columns: repeat(1, 1fr);
+          }
+        }
+
+        .column {
+          width: 100%; 
+        }
+
+        video {
+          width: 100%;
+          height: auto; 
+        }
+      </style>
+
     </div>
   </div>
 </section>
-<br>
+
+<!-- <br>
 <br>
 <br>
 <div id="conclusion" class="container is-max-widescreen">
@@ -565,7 +747,8 @@
       </p>
     </div>
   </div>
-</div>
+</div> -->
+
 
 <br>
 <br>
@@ -595,6 +778,31 @@
 <br>
 
 </div><!-- End of main-content -->
+
+<script>
+  document.getElementById('shuffle-video').addEventListener('click', function() {
+    var envSelect = document.getElementById('env-selection');
+    randomizeSelect(envSelect);
+    console.log("Shuffle", envSelect.value)
+    SelectTestVideo();
+  });
+
+  function randomizeSelect(selectElement) {
+    var options = selectElement.options;
+    random_move = Math.random();
+    var randomIndex = Math.floor(Math.random() * options.length);
+    selectElement.selectedIndex = randomIndex;
+  }
+
+  function SelectTestVideo() {
+    var env_id = document.getElementById("env-selection").value;
+
+    console.log("SelectTestVideo", env_id)
+    var video = document.getElementById("test-video");
+    video.src = "media/videos/complex-tasks/" + env_id + ".mp4";
+    video.play();
+  }
+</script>
 
 <style>
   .button.is-info.is-outlined:focus,
